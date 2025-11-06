@@ -113,7 +113,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (error) throw error;
       
       console.log('Sign in response:', data);
-      navigate('/');
+      navigate('/dashboard');
     } catch (error: any) {
       console.error('Error signing in:', error.message);
       throw error;
