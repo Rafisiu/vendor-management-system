@@ -10,7 +10,7 @@ type AuthContextType = {
   user: User | null;
   signUp: (email: string, password: string, userData: { 
     name: string;
-    role: 'buyer' | 'seller';
+    role: 'vendor' | 'procurement';
   }) => Promise<void>;
   signIn: (email: string, password: string) => Promise<void>;
   signOut: () => Promise<void>;
@@ -35,8 +35,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         
         if (event === 'SIGNED_IN') {
           toast({
-            title: 'Signed in successfully',
-            description: 'Welcome to TenderTrader!',
+            title: 'Login berhasil di PMS',
+            description: 'Silahkan lengkapi profile perusahaan',
           });
         } else if (event === 'SIGNED_OUT') {
           toast({
@@ -63,7 +63,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const signUp = async (
     email: string, 
     password: string, 
-    userData: { name: string; role: 'buyer' | 'seller' }
+    userData: { name: string; role: 'vendor' | 'procurement' }
   ) => {
     try {
       setLoading(true);

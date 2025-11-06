@@ -67,14 +67,8 @@ const Header = () => {
               <Link to="/profile-perusahaan" className="px-3 py-2 text-foreground/80 hover:text-foreground transition-colors">
                 Profile Perusahaan
               </Link>
-              <Link to="/tenders" className="px-3 py-2 text-foreground/80 hover:text-foreground transition-colors">
-                Active Tenders
-              </Link>
-              <Link to="/suppliers" className="px-3 py-2 text-foreground/80 hover:text-foreground transition-colors">
-                Suppliers
-              </Link>
-              <Link to="/about" className="px-3 py-2 text-foreground/80 hover:text-foreground transition-colors">
-                About Us
+              <Link to="/pengadaan/tender" className="px-3 py-2 text-foreground/80 hover:text-foreground transition-colors">
+                List Pengadaan Aktif
               </Link>
             </nav>
           </div>
@@ -144,20 +138,6 @@ const Header = () => {
           <div className="md:hidden mt-3 py-3 border-t animate-in slide-in-from-top">
             <nav className="flex flex-col space-y-3">
               <Link 
-                to="/tenders" 
-                className="px-3 py-2 text-foreground hover:bg-muted rounded-md"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                Active Tenders
-              </Link>
-              <Link 
-                to="/suppliers" 
-                className="px-3 py-2 text-foreground hover:bg-muted rounded-md"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                Suppliers
-              </Link>
-              <Link 
                 to="/categories" 
                 className="px-3 py-2 text-foreground hover:bg-muted rounded-md"
                 onClick={() => setIsMobileMenuOpen(false)}
@@ -165,11 +145,11 @@ const Header = () => {
                 Categories
               </Link>
               <Link 
-                to="/about" 
+                to="/pengadaan/tender" 
                 className="px-3 py-2 text-foreground hover:bg-muted rounded-md"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
-                About Us
+                List Pengadaan Aktif
               </Link>
               <div className="pt-2 space-y-2">
                 <Link 
