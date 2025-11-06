@@ -21,6 +21,24 @@ import ProtectedRoute from '@/components/auth/ProtectedRoute';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import ProfilePerusahaan from '@/pages/ProfilePerusahaan';
+import Dashboard from '@/pages/Dashboard';
+import VendorPortal from '@/pages/VendorPortal';
+import ProcurementPortal from '@/pages/ProcurementPortal';
+
+// Import modul pengadaan
+import PengadaanDashboard from '@/pages/pengadaan/PengadaanDashboard';
+import TenderList from '@/pages/pengadaan/TenderList';
+import RfiRfqTracking from '@/pages/pengadaan/RfiRfqTracking';
+import SubmitQuotation from '@/pages/pengadaan/SubmitQuotation';
+import AanwijzingPage from '@/pages/pengadaan/AanwijzingPage';
+import EvaluasiPengumuman from '@/pages/pengadaan/EvaluasiPengumuman';
+import SanggahanPage from '@/pages/pengadaan/SanggahanPage';
+
+// Import modul list vendor
+import ListVendorDashboard from '@/pages/listvendor/ListVendorDashboard';
+import VendorList from '@/pages/listvendor/VendorList';
+import VerificationApproval from '@/pages/listvendor/VerificationApproval';
+import ApprovalHistory from '@/pages/listvendor/ApprovalHistory';
 
 function App() {
   return (
@@ -58,7 +76,25 @@ function App() {
               <Route path="/seller-portal/*" element={<SellerPortal />} />
             </Route>
 
+            <Route path="/vendor-portal" element={<VendorPortal />} />
+            <Route path="/procurement-portal" element={<ProcurementPortal />} />
             <Route path="*" element={<NotFound />} />
+            
+            {/* Modul Pengadaan - hanya bisa diakses setelah login */}
+            <Route element={<ProtectedRoute />}>
+              <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/pengadaan" element={<PengadaanDashboard />}>
+                <Route index element={<TenderList />} />
+                <Route path="tender" element={<TenderList />} />
+                <Route path="rfi-rfq" element={<RfiRfqTracking />} />
+                <Route path="submit" element={<SubmitQuotation />} />
+                <Route path="aanwijzing" element={<AanwijzingPage />} />
+                <Route path="evaluasi" element={<EvaluasiPengumuman />} />
+                <Route path="sanggahan" element={<SanggahanPage />} />
+              </Route>
+            </Route>
+
+
           </Routes>
           <Toaster />
         </AuthProvider>
