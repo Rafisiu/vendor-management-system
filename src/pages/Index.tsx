@@ -1,518 +1,323 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { 
-  TrendingUp, 
-  Shield, 
-  Search, 
-  BarChart4, 
-  Users, 
-  CheckCircle, 
-  ArrowRight,
-  ChevronDown,
-  Zap,
-  Globe,
-  Award
-} from 'lucide-react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useInView } from 'react-intersection-observer';
-
-// Register ScrollTrigger with GSAP
-gsap.registerPlugin(ScrollTrigger);
-
-const AnimatedSection = ({ children, className, delay = 0 }) => {
-  const [ref, inView] = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  });
-
-  return (
-    <div 
-      ref={ref} 
-      className={`transition-all duration-1000 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-20'} ${className}`}
-      style={{ transitionDelay: `${delay}ms` }}
-    >
-      {children}
-    </div>
-  );
-};
-
-const ScrollIndicator = () => {
-  return (
-    <div className="flex flex-col items-center mt-12 animate-bounce">
-      <p className="text-sm text-muted-foreground mb-2">Scroll to explore</p>
-      <ChevronDown className="h-5 w-5 text-primary" />
-    </div>
-  );
-};
-
-const BackgroundCircle = ({ className }) => {
-  return (
-    <div className={`absolute rounded-full blur-3xl opacity-10 ${className}`}></div>
-  );
-};
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Checkbox } from '@/components/ui/checkbox';
+import { LogIn, User, Mail, Lock, Eye, EyeOff, ArrowRight, Github, Twitter } from 'lucide-react';
+import logoBlue from "@/assets/logo_banksultra_blue.png";
+import { useAuth } from '@/contexts/AuthContext';
+import { toast } from '@/hooks/use-toast';
 
 const Index = () => {
-  const heroRef = useRef(null);
-  const statsRef = useRef(null);
-  const featuresRef = useRef(null);
-  const ctaRef = useRef(null);
-  const categoriesRef = useRef(null);
-
-  useEffect(() => {
-    // Hero section fade in
-    gsap.fromTo(
-      heroRef.current,
-      { opacity: 0, y: 30 },
-      { opacity: 1, y: 0, duration: 1, ease: "power3.out" }
-    );
-
-    // Stats animation
-    gsap.fromTo(
-      ".stat-item",
-      { opacity: 0, y: 20 },
-      { 
-        opacity: 1, 
-        y: 0, 
-        duration: 0.8,
-        stagger: 0.1,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: statsRef.current,
-          start: "top 80%",
-        }
-      }
-    );
-
-    // Features cards animation
-    gsap.fromTo(
-      ".feature-card",
-      { opacity: 0, y: 30, scale: 0.95 },
-      {
-        opacity: 1,
-        y: 0,
-        scale: 1,
-        duration: 0.7,
-        stagger: 0.1,
-        ease: "back.out(1.4)",
-        scrollTrigger: {
-          trigger: featuresRef.current,
-          start: "top 75%",
-        }
-      }
-    );
-
-    // CTA section animation
-    gsap.fromTo(
-      ctaRef.current,
-      { opacity: 0, scale: 0.9 },
-      {
-        opacity: 1,
-        scale: 1,
-        duration: 0.8,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: ctaRef.current,
-          start: "top 80%",
-        }
-      }
-    );
-
-    // Categories animation
-    gsap.fromTo(
-      ".category-item",
-      { opacity: 0, y: 20 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.7,
-        stagger: 0.1,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: categoriesRef.current,
-          start: "top 80%",
-        }
-      }
-    );
-  }, []);
-
+  const { signIn, signUp, loading } = useAuth();
+  const [showPassword, setShowPassword] = React.useState(false);
+  const [email, setEmail] = React.useState('');
+  const [password, setPassword] = React.useState('');
+  const [name, setName] = React.useState('');
+  const [role, setRole] = React.useState<'vendor' | 'procurement'>('vendor');
+  
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try {
+      await signIn(email, password);
+    } catch (error: any) {
+      toast({
+        title: "Error signing in",
+        description: error.message || "Failed to sign in",
+        variant: "destructive",
+      });
+    }
+  };
+  
+  const handleSignup = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try {
+      await signUp(email, password, { name, role });
+    } catch (error: any) {
+      toast({
+        title: "Error creating account",
+        description: error.message || "Failed to create account",
+        variant: "destructive",
+      });
+    }
+  };
+  
   return (
-    <div className="flex flex-col min-h-screen overflow-hidden relative">
-      {/* Background elements */}
-      <BackgroundCircle className="w-[500px] h-[500px] bg-primary/20 top-[-100px] right-[-200px]" />
-      <BackgroundCircle className="w-[600px] h-[600px] bg-accent/20 bottom-[20%] left-[-300px]" />
-      <BackgroundCircle className="w-[400px] h-[400px] bg-business-800/20 bottom-[10%] right-[10%]" />
-      
+    <div className="flex flex-col min-h-screen">
       <Header />
       
-      <main className="flex-grow z-10">
-        {/* Hero Section */}
-        <section className="bg-gradient-to-b from-background to-muted/30 py-20 sm:py-32 relative">
-          <div className="container mx-auto px-4" ref={heroRef}>
-            <div className="max-w-4xl mx-auto text-center">
-              <Badge variant="outline" className="mb-6 px-3 py-1 bg-primary/10 text-primary border-primary/20">
-                B2B Raw Materials Marketplace
-              </Badge>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 tracking-tight">
-                Streamlined Procurement for Your Business
-              </h1>
-              <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto">
-                Connect with verified suppliers, manage tenders, and streamline your raw materials procurement process all in one platform.
-              </p>
-              
-              <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-                <Link to="/buyer">
-                  <Button size="xl" variant="gradient" className="w-full sm:w-auto shadow-lg hover:shadow-xl animate-pulse">
-                    I'm a Buyer
-                    <ArrowRight className="ml-1 h-5 w-5" />
-                  </Button>
-                </Link>
-                <Link to="/seller">
-                  <Button size="xl" variant="accent" className="w-full sm:w-auto shadow-lg hover:shadow-xl">
-                    I'm a Supplier
-                    <ArrowRight className="ml-1 h-5 w-5" />
-                  </Button>
-                </Link>
-              </div>
-              
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center" ref={statsRef}>
-                <div className="stat-item">
-                  <p className="text-3xl font-bold text-primary">2,500+</p>
-                  <p className="text-muted-foreground">Active Tenders</p>
-                </div>
-                <div className="stat-item">
-                  <p className="text-3xl font-bold text-primary">850+</p>
-                  <p className="text-muted-foreground">Verified Suppliers</p>
-                </div>
-                <div className="stat-item">
-                  <p className="text-3xl font-bold text-primary">$120M+</p>
-                  <p className="text-muted-foreground">Monthly Trading Volume</p>
-                </div>
-                <div className="stat-item">
-                  <p className="text-3xl font-bold text-primary">35+</p>
-                  <p className="text-muted-foreground">Countries</p>
-                </div>
-              </div>
-            </div>
-            
-            <ScrollIndicator />
-          </div>
+      <main className="flex-grow flex items-center justify-center py-12 px-4 bg-gradient-to-b from-background to-muted/30">
+        <div className="animate-fade-in w-full max-w-md">
+          <Link to="/" className="flex justify-center mb-8">
+            <img 
+              src={logoBlue} 
+              alt="Procurement Management System Logo" 
+              className="h-8 w-auto"
+            />
+          </Link>
           
-          {/* Minimal decorative elements */}
-          <div className="hidden md:block absolute left-10 top-1/4">
-            <div className="w-1 h-16 bg-[#453206] rounded-full"></div>
-            <div className="w-1 h-8 bg-[#946b0c] rounded-full mt-2"></div>
-            <div className="w-1 h-4 bg-[#c58e10] rounded-full mt-2"></div>
-          </div>
-          
-          <div className="hidden md:block absolute right-10 top-1/3">
-            <div className="w-1 h-4 bg-primary/30 rounded-full"></div>
-            <div className="w-1 h-8 bg-primary/50 rounded-full mt-2"></div>
-            <div className="w-1 h-16 bg-primary rounded-full mt-2"></div>
-          </div>
-        </section>
-        
-        {/* Trusted By Section */}
-        <section className="py-12 bg-gray-50">
-          <AnimatedSection className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto text-center">
-              <p className="text-sm uppercase tracking-wider text-muted-foreground mb-8">Trusted by industry leaders</p>
-              <div className="flex flex-wrap justify-center gap-8 md:gap-16 items-center opacity-60">
-                <div className="h-6 w-24 bg-gray-400 rounded animate-pulse"></div>
-                <div className="h-8 w-28 bg-gray-400 rounded animate-pulse"></div>
-                <div className="h-7 w-32 bg-gray-400 rounded animate-pulse"></div>
-                <div className="h-6 w-24 bg-gray-400 rounded animate-pulse"></div>
-                <div className="h-8 w-28 bg-gray-400 rounded animate-pulse"></div>
-              </div>
-            </div>
-          </AnimatedSection>
-        </section>
-        
-        {/* Features Section */}
-        <section className="py-20 bg-background relative" ref={featuresRef}>
-          <div className="container mx-auto px-4">
-            <AnimatedSection className="text-center mb-16">
-              <Badge variant="outline" className="mb-4 px-3 py-1 bg-accent/10 text-accent border-accent/20">
-                Platform Benefits
-              </Badge>
-              <h2 className="text-3xl font-bold mb-4">Why Choose TenderTrader?</h2>
-              <p className="text-muted-foreground max-w-2xl mx-auto">
-                Our platform streamlines the procurement process for raw materials,
-                connecting buyers with verified suppliers in a transparent marketplace.
-              </p>
-            </AnimatedSection>
-            
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <Card className="feature-card bg-card/50 backdrop-blur-sm hover-scale shadow-md hover:shadow-lg transition-all duration-300">
-                <CardContent className="p-6">
-                  <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                    <Shield className="h-6 w-6 text-primary" />
-                  </div>
-                  <h3 className="text-xl font-semibold mb-2">Verified Suppliers</h3>
-                  <p className="text-muted-foreground">
-                    All suppliers undergo thorough verification to ensure reliability and quality standards.
-                  </p>
-                </CardContent>
-              </Card>
+          <Card className="shadow-lg border-t-4 border-t-accent">
+            <Tabs defaultValue="login">
+              <TabsList className="w-full grid grid-cols-2">
+                <TabsTrigger value="login" className="data-[state=active]:bg-accent/10 rounded-none">Login</TabsTrigger>
+                <TabsTrigger value="signup" className="data-[state=active]:bg-accent/10 rounded-none">Sign Up</TabsTrigger>
+              </TabsList>
               
-              <Card className="feature-card bg-card/50 backdrop-blur-sm hover-scale shadow-md hover:shadow-lg transition-all duration-300">
-                <CardContent className="p-6">
-                  <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                    <TrendingUp className="h-6 w-6 text-primary" />
-                  </div>
-                  <h3 className="text-xl font-semibold mb-2">Transparent Bidding</h3>
-                  <p className="text-muted-foreground">
-                    Clear bidding processes with fair competition and comparable offers in one place.
-                  </p>
-                </CardContent>
-              </Card>
-              
-              <Card className="feature-card bg-card/50 backdrop-blur-sm hover-scale shadow-md hover:shadow-lg transition-all duration-300">
-                <CardContent className="p-6">
-                  <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                    <Search className="h-6 w-6 text-primary" />
-                  </div>
-                  <h3 className="text-xl font-semibold mb-2">Quality Audits</h3>
-                  <p className="text-muted-foreground">
-                    Optional third-party quality inspection services to ensure materials meet specifications.
-                  </p>
-                </CardContent>
-              </Card>
-              
-              <Card className="feature-card bg-card/50 backdrop-blur-sm hover-scale shadow-md hover:shadow-lg transition-all duration-300">
-                <CardContent className="p-6">
-                  <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                    <BarChart4 className="h-6 w-6 text-primary" />
-                  </div>
-                  <h3 className="text-xl font-semibold mb-2">Market Analytics</h3>
-                  <p className="text-muted-foreground">
-                    Access market trends, price indices, and procurement analytics to make informed decisions.
-                  </p>
-                </CardContent>
-              </Card>
-              
-              <Card className="feature-card bg-card/50 backdrop-blur-sm hover-scale shadow-md hover:shadow-lg transition-all duration-300">
-                <CardContent className="p-6">
-                  <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                    <Users className="h-6 w-6 text-primary" />
-                  </div>
-                  <h3 className="text-xl font-semibold mb-2">Global Network</h3>
-                  <p className="text-muted-foreground">
-                    Connect with suppliers and buyers from around the world, expanding your business reach.
-                  </p>
-                </CardContent>
-              </Card>
-              
-              <Card className="feature-card bg-card/50 backdrop-blur-sm hover-scale shadow-md hover:shadow-lg transition-all duration-300">
-                <CardContent className="p-6">
-                  <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                    <CheckCircle className="h-6 w-6 text-primary" />
-                  </div>
-                  <h3 className="text-xl font-semibold mb-2">Streamlined Process</h3>
-                  <p className="text-muted-foreground">
-                    From tender creation to bid acceptance, our platform simplifies the entire procurement process.
-                  </p>
-                </CardContent>
-              </Card>
-            </div>
-          </div>
-          
-          {/* Decorative elements */}
-          <div className="hidden md:block absolute right-0 top-1/4 w-40 h-80">
-            <div className="w-full h-full border-r-2 border-t-2 border-accent/20 rounded-tl-3xl"></div>
-          </div>
-          
-          <div className="hidden md:block absolute left-0 bottom-1/4 w-40 h-80">
-            <div className="w-full h-full border-l-2 border-b-2 border-primary/20 rounded-br-3xl"></div>
-          </div>
-        </section>
-        
-        {/* How it Works */}
-        <section className="py-16 bg-muted/30">
-          <AnimatedSection className="container mx-auto px-4">
-            <div className="text-center mb-12">
-              <Badge variant="outline" className="mb-4 px-3 py-1 bg-primary/10 text-primary border-primary/20">
-                Simple Process
-              </Badge>
-              <h2 className="text-3xl font-bold mb-4">How It Works</h2>
-              <p className="text-muted-foreground max-w-2xl mx-auto">
-                Get started in minutes with our intuitive platform
-              </p>
-            </div>
-            
-            <div className="max-w-5xl mx-auto">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
-                {/* Connecting line */}
-                <div className="hidden md:block absolute top-16 left-[calc(16.67%+8px)] right-[calc(16.67%+8px)] h-0.5 bg-accent/30"></div>
+              <TabsContent value="login">
+                <CardHeader>
+                  <CardTitle>Welcome back</CardTitle>
+                  <CardDescription>Enter your credentials to access your account</CardDescription>
+                </CardHeader>
                 
-                {/* Step 1 */}
-                <AnimatedSection delay={100} className="flex flex-col items-center text-center">
-                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-6 relative z-10">
-                    <span className="text-xl font-bold text-primary">1</span>
+                <CardContent>
+                  <form onSubmit={handleLogin} className="space-y-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="email">Email</Label>
+                      <div className="relative">
+                        <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                        <Input 
+                          id="email" 
+                          type="email" 
+                          placeholder="you@example.com" 
+                          className="pl-10" 
+                          value={email}
+                          onChange={(e) => setEmail(e.target.value)}
+                          required
+                        />
+                      </div>
+                    </div>
+                    
+                    <div className="space-y-2">
+                      <div className="flex justify-between items-center">
+                        <Label htmlFor="password">Password</Label>
+                        <Link to="/forgot-password" className="text-xs text-accent hover:underline">
+                          Forgot password?
+                        </Link>
+                      </div>
+                      <div className="relative">
+                        <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                        <Input 
+                          id="password" 
+                          type={showPassword ? "text" : "password"} 
+                          placeholder="••••••••" 
+                          className="pl-10" 
+                          value={password}
+                          onChange={(e) => setPassword(e.target.value)}
+                          required
+                        />
+                        <button 
+                          type="button"
+                          onClick={() => setShowPassword(!showPassword)}
+                          className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                        >
+                          {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                        </button>
+                      </div>
+                    </div>
+                    
+                    <div className="flex items-center space-x-2">
+                      <Checkbox id="remember" />
+                      <Label htmlFor="remember" className="text-sm">Remember me for 30 days</Label>
+                    </div>
+                    
+                    <Button type="submit" className="w-full shadow-md hover:shadow-lg" disabled={loading}>
+                      {loading ? (
+                        <>
+                          <span className="flex items-center">
+                            <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-current" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                              <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                              <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                            Signing In...
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <LogIn className="h-4 w-4 mr-2" />
+                          Login
+                        </>
+                      )}
+                    </Button>
+                  </form>
+                  
+                  <div className="relative my-6">
+                    <div className="absolute inset-0 flex items-center">
+                      <div className="w-full border-t border-border"></div>
+                    </div>
+                    <div className="relative flex justify-center text-xs uppercase">
+                      <span className="bg-card px-2 text-muted-foreground">Or continue with</span>
+                    </div>
                   </div>
-                  <h3 className="text-xl font-semibold mb-2">Create Your Account</h3>
-                  <p className="text-muted-foreground">
-                    Register as a buyer or supplier and complete your company profile
-                  </p>
-                </AnimatedSection>
-                
-                {/* Step 2 */}
-                <AnimatedSection delay={300} className="flex flex-col items-center text-center">
-                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-6 relative z-10">
-                    <span className="text-xl font-bold text-primary">2</span>
+                  
+                  <div className="grid grid-cols-2 gap-4">
+                    <Button variant="outline" className="w-full">
+                      <Github className="h-4 w-4 mr-2" />
+                      Github
+                    </Button>
+                    <Button variant="outline" className="w-full">
+                      <Twitter className="h-4 w-4 mr-2" />
+                      Twitter
+                    </Button>
                   </div>
-                  <h3 className="text-xl font-semibold mb-2">Post or Browse</h3>
-                  <p className="text-muted-foreground">
-                    Create tenders or browse available materials based on your needs
-                  </p>
-                </AnimatedSection>
-                
-                {/* Step 3 */}
-                <AnimatedSection delay={500} className="flex flex-col items-center text-center">
-                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-6 relative z-10">
-                    <span className="text-xl font-bold text-primary">3</span>
-                  </div>
-                  <h3 className="text-xl font-semibold mb-2">Connect & Trade</h3>
-                  <p className="text-muted-foreground">
-                    Negotiate terms and complete transactions securely through our platform
-                  </p>
-                </AnimatedSection>
-              </div>
-            </div>
-          </AnimatedSection>
-        </section>
-        
-        {/* CTA Section */}
-        <section className="py-20 bg-gradient-to-r from-business-800 to-business-900 text-white" ref={ctaRef}>
-          <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto text-center">
-              <h2 className="text-3xl font-bold mb-4">Ready to Transform Your Procurement?</h2>
-              <p className="text-business-100 mb-8 max-w-2xl mx-auto">
-                Join thousands of businesses already streamlining their raw materials procurement on our platform.
-              </p>
+                </CardContent>
+              </TabsContent>
               
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link to="/buyer">
-                  <Button size="lg" variant="accent" className="w-full sm:w-auto">
-                    Get Started as Buyer
-                  </Button>
-                </Link>
-                <Link to="/seller">
-                  <Button size="lg" variant="outline" className="w-full sm:w-auto bg-transparent border-white text-white hover:bg-white/10">
-                    Register as Supplier
-                  </Button>
-                </Link>
-              </div>
-              
-              {/* Trust indicators */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
-                <div className="flex flex-col items-center">
-                  <Zap className="h-8 w-8 text-accent mb-2" />
-                  <h4 className="font-medium">Fast Onboarding</h4>
-                  <p className="text-sm text-business-100">Ready in minutes</p>
-                </div>
-                <div className="flex flex-col items-center">
-                  <Globe className="h-8 w-8 text-accent mb-2" />
-                  <h4 className="font-medium">Global Access</h4>
-                  <p className="text-sm text-business-100">Connect worldwide</p>
-                </div>
-                <div className="flex flex-col items-center">
-                  <Award className="h-8 w-8 text-accent mb-2" />
-                  <h4 className="font-medium">Industry Leading</h4>
-                  <p className="text-sm text-business-100">Top-rated platform</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-        
-        {/* Categories Preview */}
-        <section className="py-20 bg-background" ref={categoriesRef}>
-          <div className="container mx-auto px-4">
-            <AnimatedSection className="text-center mb-12">
-              <Badge variant="outline" className="mb-4 px-3 py-1 bg-accent/10 text-accent border-accent/20">
-                Material Categories
-              </Badge>
-              <h2 className="text-3xl font-bold mb-4">Browse by Category</h2>
-              <p className="text-muted-foreground max-w-2xl mx-auto">
-                Explore raw materials across various industry categories
-              </p>
-            </AnimatedSection>
+              <TabsContent value="signup">
+                <CardHeader>
+                  <CardTitle>Create an account</CardTitle>
+                  <CardDescription>Enter your details to register</CardDescription>
+                </CardHeader>
+                
+                <CardContent>
+                  <form onSubmit={handleSignup} className="space-y-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="signup-name">Full Name</Label>
+                      <div className="relative">
+                        <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                        <Input 
+                          id="signup-name" 
+                          placeholder="John Doe" 
+                          className="pl-10" 
+                          value={name}
+                          onChange={(e) => setName(e.target.value)}
+                          required
+                        />
+                      </div>
+                    </div>
+                    
+                    <div className="space-y-2">
+                      <Label htmlFor="signup-email">Email</Label>
+                      <div className="relative">
+                        <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                        <Input 
+                          id="signup-email" 
+                          type="email" 
+                          placeholder="you@example.com" 
+                          className="pl-10" 
+                          value={email}
+                          onChange={(e) => setEmail(e.target.value)}
+                          required
+                        />
+                      </div>
+                    </div>
+                    
+                    <div className="space-y-2">
+                      <Label htmlFor="signup-password">Password</Label>
+                      <div className="relative">
+                        <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                        <Input 
+                          id="signup-password" 
+                          type={showPassword ? "text" : "password"} 
+                          placeholder="••••••••" 
+                          className="pl-10" 
+                          value={password}
+                          onChange={(e) => setPassword(e.target.value)}
+                          required
+                        />
+                        <button 
+                          type="button"
+                          onClick={() => setShowPassword(!showPassword)}
+                          className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                        >
+                          {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                        </button>
+                      </div>
+                    </div>
+                    
+                    <div className="space-y-2">
+                      <Label htmlFor="signup-role">I am a:</Label>
+                      <div className="flex gap-4 mt-2">
+                        <div className="flex items-center space-x-2">
+                          <input
+                            type="radio"
+                            id="vendor"
+                            name="role"
+                            value="vendor"
+                            checked={role === 'vendor'}
+                            onChange={() => setRole('vendor')}
+                            className="h-4 w-4 text-primary"
+                          />
+                          <Label htmlFor="vendor" className="cursor-pointer">Vendor</Label>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <input
+                            type="radio"
+                            id="procurement"
+                            name="role"
+                            value="procurement"
+                            checked={role === 'procurement'}
+                            onChange={() => setRole('procurement')}
+                            className="h-4 w-4 text-primary"
+                          />
+                          <Label htmlFor="procurement" className="cursor-pointer">Procurement Team</Label>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="space-y-2">
+                      <div className="flex items-center space-x-2">
+                        <Checkbox id="terms" required />
+                        <Label htmlFor="terms" className="text-sm">
+                          I agree to the <Link to="/terms" className="text-accent hover:underline">Terms of Service</Link> and <Link to="/privacy" className="text-accent hover:underline">Privacy Policy</Link>
+                        </Label>
+                      </div>
+                    </div>
+                    
+                    <Button type="submit" variant="accent" className="w-full shadow-md hover:shadow-lg" disabled={loading}>
+                      {loading ? (
+                        <>
+                          <span className="flex items-center">
+                            <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-current" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                              <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                              <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                            Creating Account...
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <ArrowRight className="h-4 w-4 mr-2" />
+                          Create Account
+                        </>
+                      )}
+                    </Button>
+                  </form>
+                  
+                  <div className="relative my-6">
+                    <div className="absolute inset-0 flex items-center">
+                      <div className="w-full border-t border-border"></div>
+                    </div>
+                    <div className="relative flex justify-center text-xs uppercase">
+                      <span className="bg-card px-2 text-muted-foreground">Or continue with</span>
+                    </div>
+                  </div>
+                  
+                  <div className="grid grid-cols-2 gap-4">
+                    <Button variant="outline" className="w-full">
+                      <Github className="h-4 w-4 mr-2" />
+                      Github
+                    </Button>
+                    <Button variant="outline" className="w-full">
+                      <Twitter className="h-4 w-4 mr-2" />
+                      Twitter
+                    </Button>
+                  </div>
+                </CardContent>
+              </TabsContent>
+            </Tabs>
             
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-              <Link to="/categories/metals" className="category-item">
-                <Card className="bg-muted/30 hover:bg-accent/10 transition-colors shadow-sm hover-scale">
-                  <CardContent className="p-6 text-center">
-                    <div className="h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                      <span className="text-xl font-bold text-primary">M</span>
-                    </div>
-                    <h3 className="font-medium">Metals & Mining</h3>
-                  </CardContent>
-                </Card>
-              </Link>
-              
-              <Link to="/categories/chemicals" className="category-item">
-                <Card className="bg-muted/30 hover:bg-accent/10 transition-colors shadow-sm hover-scale">
-                  <CardContent className="p-6 text-center">
-                    <div className="h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                      <span className="text-xl font-bold text-primary">C</span>
-                    </div>
-                    <h3 className="font-medium">Chemicals</h3>
-                  </CardContent>
-                </Card>
-              </Link>
-              
-              <Link to="/categories/agriculture" className="category-item">
-                <Card className="bg-muted/30 hover:bg-accent/10 transition-colors shadow-sm hover-scale">
-                  <CardContent className="p-6 text-center">
-                    <div className="h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                      <span className="text-xl font-bold text-primary">A</span>
-                    </div>
-                    <h3 className="font-medium">Agricultural</h3>
-                  </CardContent>
-                </Card>
-              </Link>
-              
-              <Link to="/categories/energy" className="category-item">
-                <Card className="bg-muted/30 hover:bg-accent/10 transition-colors shadow-sm hover-scale">
-                  <CardContent className="p-6 text-center">
-                    <div className="h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                      <span className="text-xl font-bold text-primary">E</span>
-                    </div>
-                    <h3 className="font-medium">Energy</h3>
-                  </CardContent>
-                </Card>
-              </Link>
-              
-              <Link to="/categories/textiles" className="category-item">
-                <Card className="bg-muted/30 hover:bg-accent/10 transition-colors shadow-sm hover-scale">
-                  <CardContent className="p-6 text-center">
-                    <div className="h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                      <span className="text-xl font-bold text-primary">T</span>
-                    </div>
-                    <h3 className="font-medium">Textiles</h3>
-                  </CardContent>
-                </Card>
-              </Link>
-              
-              <Link to="/categories" className="category-item">
-                <Card className="bg-muted/30 hover:bg-accent/10 transition-colors shadow-sm hover-scale">
-                  <CardContent className="p-6 text-center">
-                    <div className="h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                      <ArrowRight className="h-5 w-5 text-primary" />
-                    </div>
-                    <h3 className="font-medium">View All</h3>
-                  </CardContent>
-                </Card>
-              </Link>
-            </div>
-          </div>
-        </section>
+            <CardFooter className="flex justify-center p-6 border-t">
+              <p className="text-center text-sm text-muted-foreground">
+                By continuing, you acknowledge that you have read and understood our <Link to="/terms" className="text-accent hover:underline">Terms of Service</Link> and <Link to="/privacy" className="text-accent hover:underline">Privacy Policy</Link>
+              </p>
+            </CardFooter>
+          </Card>
+        </div>
       </main>
       
       <Footer />

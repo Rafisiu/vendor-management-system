@@ -67,15 +67,53 @@ const Header = () => {
               <Link to="/profile-perusahaan" className="px-3 py-2 text-foreground/80 hover:text-foreground transition-colors">
                 Profile Perusahaan
               </Link>
-              <Link to="/tenders" className="px-3 py-2 text-foreground/80 hover:text-foreground transition-colors">
-                Active Tenders
-              </Link>
-              <Link to="/suppliers" className="px-3 py-2 text-foreground/80 hover:text-foreground transition-colors">
-                Suppliers
-              </Link>
-              <Link to="/about" className="px-3 py-2 text-foreground/80 hover:text-foreground transition-colors">
-                About Us
-              </Link>
+              {user ? (
+                <>
+                  {(user.user_metadata?.role === 'procurement' || user.user_metadata?.role === 'admin_procurement') && (
+                    <div className="hidden md:flex">
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button variant="ghost" className="flex items-center px-3 py-2 transition-colors">
+                            Pengadaan <ChevronDown className="ml-1 h-4 w-4 transition-transform duration-200" />
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="start" className="w-56 animate-in fade-in-80 zoom-in-95">
+                          <DropdownMenuItem className="hover:bg-accent/20 transition-colors cursor-pointer">
+                            <Link to="/pengadaan" className="w-full">Dashboard Pengadaan</Link>
+                          </DropdownMenuItem>
+                          <DropdownMenuItem className="hover:bg-accent/20 transition-colors cursor-pointer">
+                            <Link to="/pengadaan#tender" className="w-full">Daftar Tender</Link>
+                          </DropdownMenuItem>
+                          <DropdownMenuItem className="hover:bg-accent/20 transition-colors cursor-pointer">
+                            <Link to="/pengadaan#rfi-rfq" className="w-full">RFI/RFQ Tracking</Link>
+                          </DropdownMenuItem>
+                          <DropdownMenuItem className="hover:bg-accent/20 transition-colors cursor-pointer">
+                            <Link to="/pengadaan#submit" className="w-full">Submit Quotation</Link>
+                          </DropdownMenuItem>
+                          <DropdownMenuItem className="hover:bg-accent/20 transition-colors cursor-pointer">
+                            <Link to="/pengadaan#aanwijzing" className="w-full">Aanwijzing</Link>
+                          </DropdownMenuItem>
+                          <DropdownMenuItem className="hover:bg-accent/20 transition-colors cursor-pointer">
+                            <Link to="/pengadaan#evaluasi" className="w-full">Evaluasi & Pengumuman</Link>
+                          </DropdownMenuItem>
+                          <DropdownMenuItem className="hover:bg-accent/20 transition-colors cursor-pointer">
+                            <Link to="/pengadaan#sanggahan" className="w-full">Sanggahan</Link>
+                          </DropdownMenuItem>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    </div>
+                  )}
+                  {user.user_metadata?.role === 'admin_procurement' && (
+                    <Link to="/listvendor" className="px-3 py-2 text-foreground/80 hover:text-foreground transition-colors">
+                      List Vendor
+                    </Link>
+                  )}
+                </>
+              ) : (
+                <Link to="/pengadaan/tender" className="px-3 py-2 text-foreground/80 hover:text-foreground transition-colors">
+                  List Pengadaan Aktif
+                </Link>
+              )}
             </nav>
           </div>
           
@@ -144,20 +182,6 @@ const Header = () => {
           <div className="md:hidden mt-3 py-3 border-t animate-in slide-in-from-top">
             <nav className="flex flex-col space-y-3">
               <Link 
-                to="/tenders" 
-                className="px-3 py-2 text-foreground hover:bg-muted rounded-md"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                Active Tenders
-              </Link>
-              <Link 
-                to="/suppliers" 
-                className="px-3 py-2 text-foreground hover:bg-muted rounded-md"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                Suppliers
-              </Link>
-              <Link 
                 to="/categories" 
                 className="px-3 py-2 text-foreground hover:bg-muted rounded-md"
                 onClick={() => setIsMobileMenuOpen(false)}
@@ -165,39 +189,118 @@ const Header = () => {
                 Categories
               </Link>
               <Link 
-                to="/about" 
+                to="/pengadaan/tender" 
                 className="px-3 py-2 text-foreground hover:bg-muted rounded-md"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
-                About Us
+                List Pengadaan Aktif
               </Link>
               <div className="pt-2 space-y-2">
-                <Link 
-                  to="/auth" 
-                  className="block"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  <Button variant="outline" className="w-full gap-2">
-                    <LogIn className="h-4 w-4" />
-                    Log In
-                  </Button>
-                </Link>
-                <div className="grid grid-cols-2 gap-2">
-                  <Link 
-                    to="/buyer-portal" 
-                    className="block"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    <Button variant="outline" className="w-full">Buyer Portal</Button>
-                  </Link>
-                  <Link 
-                    to="/seller-portal" 
-                    className="block"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    <Button className="w-full">Seller Portal</Button>
-                  </Link>
-                </div>
+                {user ? (
+                  <>
+                    {(user.user_metadata?.role === 'procurement' || user.user_metadata?.role === 'admin_procurement') && (
+                      <div className="space-y-2">
+                        <Link 
+                          to="/pengadaan" 
+                          className="block px-3 py-2 text-foreground hover:bg-muted rounded-md"
+                          onClick={() => setIsMobileMenuOpen(false)}
+                        >
+                          Dashboard Pengadaan
+                        </Link>
+                        <Link 
+                          to="/pengadaan#tender" 
+                          className="block px-3 py-2 text-foreground hover:bg-muted rounded-md ml-4"
+                          onClick={() => setIsMobileMenuOpen(false)}
+                        >
+                          Daftar Tender
+                        </Link>
+                        <Link 
+                          to="/pengadaan#rfi-rfq" 
+                          className="block px-3 py-2 text-foreground hover:bg-muted rounded-md ml-4"
+                          onClick={() => setIsMobileMenuOpen(false)}
+                        >
+                          RFI/RFQ Tracking
+                        </Link>
+                        <Link 
+                          to="/pengadaan#submit" 
+                          className="block px-3 py-2 text-foreground hover:bg-muted rounded-md ml-4"
+                          onClick={() => setIsMobileMenuOpen(false)}
+                        >
+                          Submit Quotation
+                        </Link>
+                        <Link 
+                          to="/pengadaan#aanwijzing" 
+                          className="block px-3 py-2 text-foreground hover:bg-muted rounded-md ml-4"
+                          onClick={() => setIsMobileMenuOpen(false)}
+                        >
+                          Aanwijzing
+                        </Link>
+                        <Link 
+                          to="/pengadaan#evaluasi" 
+                          className="block px-3 py-2 text-foreground hover:bg-muted rounded-md ml-4"
+                          onClick={() => setIsMobileMenuOpen(false)}
+                        >
+                          Evaluasi & Pengumuman
+                        </Link>
+                        <Link 
+                          to="/pengadaan#sanggahan" 
+                          className="block px-3 py-2 text-foreground hover:bg-muted rounded-md ml-4"
+                          onClick={() => setIsMobileMenuOpen(false)}
+                        >
+                          Sanggahan
+                        </Link>
+                      </div>
+                    )}
+                    {user.user_metadata?.role === 'admin_procurement' && (
+                      <Link 
+                        to="/listvendor" 
+                        className="block px-3 py-2 text-foreground hover:bg-muted rounded-md"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                      >
+                        List Vendor
+                      </Link>
+                    )}
+                    <Button 
+                      variant="outline" 
+                      className="w-full"
+                      onClick={() => {
+                        navigate('/auth');
+                        setIsMobileMenuOpen(false);
+                      }}
+                    >
+                      Log Out
+                    </Button>
+                  </>
+                ) : (
+                  <>
+                    <Link 
+                      to="/auth" 
+                      className="block"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                    >
+                      <Button variant="outline" className="w-full gap-2">
+                        <LogIn className="h-4 w-4" />
+                        Log In
+                      </Button>
+                    </Link>
+                    <div className="grid grid-cols-2 gap-2">
+                      <Link 
+                        to="/buyer-portal" 
+                        className="block"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                      >
+                        <Button variant="outline" className="w-full">Buyer Portal</Button>
+                      </Link>
+                      <Link 
+                        to="/seller-portal" 
+                        className="block"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                      >
+                        <Button className="w-full">Seller Portal</Button>
+                      </Link>
+                    </div>
+                  </>
+                )}
               </div>
             </nav>
           </div>

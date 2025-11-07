@@ -21,6 +21,22 @@ import ProtectedRoute from '@/components/auth/ProtectedRoute';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import ProfilePerusahaan from '@/pages/ProfilePerusahaan';
+import Dashboard from '@/pages/Dashboard';
+import VendorPortal from '@/pages/VendorPortal';
+import ProcurementPortal from '@/pages/ProcurementPortal';
+
+// Import modul pengadaan
+import PengadaanDashboard from '@/pages/pengadaan/PengadaanDashboard';
+import TenderList from '@/pages/pengadaan/TenderList';
+import TenderAktif from '@/pages/pengadaan/TenderAktif';
+import RfiRfqTracking from '@/pages/pengadaan/RfiRfqTracking';
+import SubmitQuotation from '@/pages/pengadaan/SubmitQuotation';
+import AanwijzingPage from '@/pages/pengadaan/AanwijzingPage';
+import EvaluasiPengumuman from '@/pages/pengadaan/EvaluasiPengumuman';
+import SanggahanPage from '@/pages/pengadaan/SanggahanPage';
+
+// Import modul list vendor
+import ListVendor from '@/pages/listvendor/ListVendor';
 
 function App() {
   return (
@@ -58,7 +74,26 @@ function App() {
               <Route path="/seller-portal/*" element={<SellerPortal />} />
             </Route>
 
+            <Route path="/vendor-portal" element={<VendorPortal />} />
+            <Route path="/procurement-portal" element={<ProcurementPortal />} />
             <Route path="*" element={<NotFound />} />
+            
+            {/* Modul Pengadaan - hanya bisa diakses setelah login */}
+            <Route element={<ProtectedRoute />}>
+              <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/pengadaan" element={<PengadaanMain />}>
+                <Route index element={<TenderAktif />} />
+                <Route path="tender" element={<TenderAktif />} />
+                <Route path="tender-list" element={<TenderList />} />
+              </Route>
+            </Route>
+            
+            {/* Modul List Vendor - hanya bisa diakses setelah login */}
+            <Route element={<ProtectedRoute />}>
+              <Route path="/listvendor" element={<ListVendor />} />
+            </Route>
+
+
           </Routes>
           <Toaster />
         </AuthProvider>
