@@ -34,6 +34,7 @@ import SubmitQuotation from '@/pages/pengadaan/SubmitQuotation';
 import AanwijzingPage from '@/pages/pengadaan/AanwijzingPage';
 import EvaluasiPengumuman from '@/pages/pengadaan/EvaluasiPengumuman';
 import SanggahanPage from '@/pages/pengadaan/SanggahanPage';
+import PengadaanMain from "@/pages/pengadaan/PengadaanMain";
 
 // Import modul list vendor
 import ListVendor from '@/pages/listvendor/ListVendor';
