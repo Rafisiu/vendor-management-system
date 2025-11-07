@@ -107,6 +107,31 @@ npm run dev
 
 ---
 
+## Deployment
+
+### Dokploy Deployment
+
+This application is configured for deployment on Dokploy. To deploy:
+
+1. **Using Git Integration (Recommended):**
+   - Push this repository to your Git provider
+   - In Dokploy, go to Applications → Add Application
+   - Connect your Git repository
+   - Select "Docker Compose" as the deployment method
+   - Point to the `docker-compose.yml` file in the root
+   - The application will be accessible on port 7000
+
+2. **Using Manual Docker Compose:**
+   - Copy the `Dockerfile` and `docker-compose.yml` to your server
+   - Run `docker-compose up -d`
+
+### Environment Configuration
+- The application runs on port 7000
+- The Docker image uses multi-stage build to optimize size
+- Production build is created during the Docker build process
+
+---
+
 ## Credits
 
 Developed with dedication by:
