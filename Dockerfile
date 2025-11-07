@@ -1,14 +1,13 @@
-FROM node:20-alpine AS builder
+FROM oven/bun:latest AS builder
 
 WORKDIR /app
 
 # Copy package files
 COPY package.json bun.lockb* ./
 
-# Install dependencies using bun if available, otherwise npm
+# Install dependencies using bun
 RUN if [ -f "bun.lockb" ]; then \
-      apk add --no-cache bun && \
-      bun install --frozen-lockfile; \
+      bun install; \
     else \
       npm ci --only=production; \
     fi
@@ -24,12 +23,12 @@ RUN if [ -f "bun.lockb" ]; then \
     fi
 
 # Production stage
-FROM node:20-alpine
+FROM oven/bun:latest
 
 WORKDIR /app
 
 # Install serve globally to serve the static files
-RUN npm install -g serve
+RUN bun add -g serve
 
 # Copy the built application from the builder stage
 COPY --from=builder /app/dist ./dist
