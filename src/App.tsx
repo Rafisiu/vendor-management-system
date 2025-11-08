@@ -24,12 +24,29 @@ import ProfilePerusahaan from '@/pages/ProfilePerusahaan';
 import Dashboard from '@/pages/Dashboard';
 import VendorPortal from '@/pages/VendorPortal';
 import ProcurementPortal from '@/pages/ProcurementPortal';
+import RfiRfqTracking from "@/pages/RfiTracking";
+import DaftarTenders from './pages/DaftarTenders';
 
 // Import modul pengadaan
 import PengadaanDashboard from '@/pages/pengadaan/PengadaanDashboard';
 import TenderList from '@/pages/pengadaan/TenderList';
 import TenderAktif from '@/pages/pengadaan/TenderAktif';
-import RfiRfqTracking from '@/pages/pengadaan/RfiRfqTracking';
+import BuatTender from '@/pages/BuatTender';
+import PengambilanDokumen from './pages/PengambilanDokumen';
+import ResponsDokumen from './pages/ResponsDokumen';
+import Aanwijzing from './pages/Aanwijzing';
+import ResponsAanwijzing from './pages/ResponsAanwijzing';
+import QuotationAdmin from './pages/QuotationAdmin';
+import QuotationVendor from './pages/QuotationVendor';
+import EvaluasiHarga from './pages/EvaluasiHarga';
+import EvaluasiHargaVendor from './pages/EvaluasiHargaVendor';
+import Sanggahan from './pages/Sanggahan';
+import SanggahanVendor from './pages/SanggahanVendor';
+import NegosiasiKontrak from './pages/NegosiasiKontrak';
+import NegosiasiKontrakVendor from './pages/NegosiasiKontrakVendor';
+import PermintaanPembayaran from './pages/PermintaanPembayaran';
+import PermintaanPembayaranVendor from './pages/PermintaanPembayaranVendor';
+import RiwayatPengadaan from './pages/RiwayatPengadaan';
 import SubmitQuotation from '@/pages/pengadaan/SubmitQuotation';
 import AanwijzingPage from '@/pages/pengadaan/AanwijzingPage';
 import EvaluasiPengumuman from '@/pages/pengadaan/EvaluasiPengumuman';
@@ -78,23 +95,39 @@ function App() {
             <Route path="/vendor-portal" element={<VendorPortal />} />
             <Route path="/procurement-portal" element={<ProcurementPortal />} />
             <Route path="*" element={<NotFound />} />
-            
+
             {/* Modul Pengadaan - hanya bisa diakses setelah login */}
             <Route element={<ProtectedRoute />}>
               <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/rfi-tracking" element={<RfiRfqTracking />} />
+              <Route path="/daftar-tender" element={<DaftarTenders />} />
+              <Route path="/buat-tender" element={<BuatTender />} />
+              <Route path="/pengambilan-dokumen" element={<PengambilanDokumen />} />
+              <Route path="/respons-dokumen" element={<ResponsDokumen />} />
+              <Route path="/aanwijzing" element={<Aanwijzing />} />
+              <Route path="/respons-aanwijzing" element={<ResponsAanwijzing />} />
+              <Route path="/quotation" element={<QuotationAdmin />} />
+              <Route path="/quotation-vendor" element={<QuotationVendor />} />
+              <Route path="/evaluasi-harga" element={<EvaluasiHarga />} />
+              <Route path="/evaluasi-harga-vendor" element={<EvaluasiHargaVendor />} />
+              <Route path="/sanggahan" element={<Sanggahan />} />
+              <Route path="/sanggahan-vendor" element={<SanggahanVendor />} />
+              <Route path="/negosiasi-kontrak" element={<NegosiasiKontrak />} />
+              <Route path="/negosiasi-kontrak-vendor" element={<NegosiasiKontrakVendor />} />
+              <Route path="/permintaan-pembayaran" element={<PermintaanPembayaran />} />
+              <Route path="/permintaan-pembayaran-vendor" element={<PermintaanPembayaranVendor />} />
+              <Route path="/riwayat-pengadaan" element={<RiwayatPengadaan />} />
               <Route path="/pengadaan" element={<PengadaanMain />}>
                 <Route index element={<TenderAktif />} />
                 <Route path="tender" element={<TenderAktif />} />
                 <Route path="tender-list" element={<TenderList />} />
               </Route>
             </Route>
-            
+
             {/* Modul List Vendor - hanya bisa diakses setelah login */}
             <Route element={<ProtectedRoute />}>
               <Route path="/listvendor" element={<ListVendor />} />
             </Route>
-
-
           </Routes>
           <Toaster />
         </AuthProvider>

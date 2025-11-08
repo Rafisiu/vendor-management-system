@@ -39,7 +39,7 @@ const Header = () => {
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="ghost" className="flex items-center px-3 py-2 transition-colors">
-                    Categories <ChevronDown className="ml-1 h-4 w-4 transition-transform duration-200" />
+                    Catalogue <ChevronDown className="ml-1 h-4 w-4 transition-transform duration-200" />
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="start" className="w-56 animate-in fade-in-80 zoom-in-95">
@@ -111,9 +111,15 @@ const Header = () => {
                 </>
               ) : (
                 <Link to="/pengadaan/tender" className="px-3 py-2 text-foreground/80 hover:text-foreground transition-colors">
-                  List Pengadaan Aktif
+                  Active Tenders
                 </Link>
               )}
+              <Link to="/profile-perusahaan" className="px-3 py-2 text-foreground/80 hover:text-foreground transition-colors">
+                Suppliers
+              </Link>
+              <Link to="/profile-perusahaan" className="px-3 py-2 text-foreground/80 hover:text-foreground transition-colors">
+                About Us
+              </Link>
             </nav>
           </div>
           
@@ -194,6 +200,20 @@ const Header = () => {
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 List Pengadaan Aktif
+              </Link>
+              <Link 
+                to="/pengadaan/tender" 
+                className="px-3 py-2 text-foreground hover:bg-muted rounded-md"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                Suppliers
+              </Link>
+              <Link 
+                to="/pengadaan/tender" 
+                className="px-3 py-2 text-foreground hover:bg-muted rounded-md"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                About Us
               </Link>
               <div className="pt-2 space-y-2">
                 {user ? (

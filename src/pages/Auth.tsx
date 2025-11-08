@@ -6,6 +6,8 @@ import { useAuth } from '@/contexts/AuthContext';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import { Card } from '@/components/ui/card';
+import LoginForm from './Login';
+import Index from './Index';
 
 const Auth: React.FC = () => {
   const { user, loading } = useAuth();
@@ -20,9 +22,11 @@ const Auth: React.FC = () => {
 
   return (
     <div className="flex flex-col min-h-screen">
-      <Header />
-      
-      <main className="flex-grow flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-muted/30">
+      {/* <Header /> */}
+
+      <Index />
+
+      {/* <main className="flex-grow flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-muted/30">
         <div className="w-full max-w-md">
           <div className="text-center mb-8">
             <h1 className="text-3xl font-bold">Welcome to Procurement Management System</h1>
@@ -30,18 +34,18 @@ const Auth: React.FC = () => {
               Manage your procurement processes efficiently
             </p>
           </div>
-          
-          <AuthForm />
-          
+
+          <LoginForm />
+
           <div className="mt-8">
             <Card className="p-4 text-sm text-center bg-primary/5 border-primary/20">
               <p>Welcome to our Procurement Management System</p>
             </Card>
           </div>
         </div>
-      </main>
-      
-      <Footer />
+      </main> */}
+
+      {/* <Footer /> */}
     </div>
   );
 };
