@@ -71,8 +71,8 @@ const SidebarAdmin: React.FC<SidebarAdminProps> = ({ isOpen, onClose }) => {
       icon: ShoppingCart,
       description: 'Kelola produk & pesanan',
       submenu: [
-        { title: 'Kelola Katalog', href: '/katalog/manage', icon: Package },
-        { title: 'Respon Proses Pemesanan', href: '/katalog/orders', icon: ClipboardList },
+        { title: 'Kelola Katalog', href: '/kelola-katalog', icon: Package },
+        { title: 'Respon Proses Pemesanan', href: '/proses-pemesanan', icon: ClipboardList },
       ]
     },
     {
@@ -140,8 +140,8 @@ const SidebarAdmin: React.FC<SidebarAdminProps> = ({ isOpen, onClose }) => {
       icon: ShoppingCart,
       description: 'Kelola produk & pesanan',
       submenu: [
-        { title: 'Kelola Katalog', href: '/katalog/manage', icon: Package },
-        { title: 'Respon Proses Pemesanan', href: '/katalog/orders', icon: ClipboardList },
+        { title: 'Kelola Katalog', href: '/kelola-katalog', icon: Package },
+        { title: 'Respon Proses Pemesanan', href: '/proses-pemesanan', icon: ClipboardList },
       ]
     },
     {
@@ -169,7 +169,7 @@ const SidebarAdmin: React.FC<SidebarAdminProps> = ({ isOpen, onClose }) => {
       icon: Building2,
       description: 'Database vendor',
       submenu: [
-        { title: 'Daftar Vendor', href: '/vendor/list', icon: UserCheck },
+        { title: 'Daftar Vendor', href: '/list-vendor', icon: UserCheck },
       ]
     },
   ];

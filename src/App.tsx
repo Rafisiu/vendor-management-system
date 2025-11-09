@@ -47,6 +47,10 @@ import NegosiasiKontrakVendor from './pages/NegosiasiKontrakVendor';
 import PermintaanPembayaran from './pages/PermintaanPembayaran';
 import PermintaanPembayaranVendor from './pages/PermintaanPembayaranVendor';
 import RiwayatPengadaan from './pages/RiwayatPengadaan';
+import KelolaKatalog from './pages/KelolaKatalog';
+import TambahKatalog from './pages/TambahKatalog';
+import ProsesPemesanan from './pages/ProsesPemesanan';
+import ListVendor from './pages/ListVendor';
 import SubmitQuotation from '@/pages/pengadaan/SubmitQuotation';
 import AanwijzingPage from '@/pages/pengadaan/AanwijzingPage';
 import EvaluasiPengumuman from '@/pages/pengadaan/EvaluasiPengumuman';
@@ -54,7 +58,7 @@ import SanggahanPage from '@/pages/pengadaan/SanggahanPage';
 import PengadaanMain from "@/pages/pengadaan/PengadaanMain";
 
 // Import modul list vendor
-import ListVendor from '@/pages/listvendor/ListVendor';
+// import ListVendor from '@/pages/listvendor/ListVendor';
 
 function App() {
   return (
@@ -117,6 +121,10 @@ function App() {
               <Route path="/permintaan-pembayaran" element={<PermintaanPembayaran />} />
               <Route path="/permintaan-pembayaran-vendor" element={<PermintaanPembayaranVendor />} />
               <Route path="/riwayat-pengadaan" element={<RiwayatPengadaan />} />
+              <Route path="/kelola-katalog" element={<KelolaKatalog />} />
+              <Route path="/tambah-katalog" element={<TambahKatalog />} />
+              <Route path="/proses-pemesanan" element={<ProsesPemesanan />} />
+              <Route path="/list-vendor" element={<ListVendor />} />
               <Route path="/pengadaan" element={<PengadaanMain />}>
                 <Route index element={<TenderAktif />} />
                 <Route path="tender" element={<TenderAktif />} />
